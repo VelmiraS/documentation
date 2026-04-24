@@ -9,7 +9,7 @@ scope: operator
 
 As you have already prepared an [example Shoot manifest](https://github.com/gardener/gardener/blob/master/example/90-shoot.yaml) in the steps described in the development documentation, please open another Terminal pane/window with the `KUBECONFIG` environment variable pointing to the Garden development cluster and send the manifest to the Kubernetes API server:
 
-```bash
+```bash title="Run in terminal"
 kubectl apply -f your-shoot-aws.yaml
 ```
 
@@ -23,7 +23,7 @@ To connect to the newly created Shoot cluster, you must download its Kubeconfig 
 
 In order to delete your cluster, you have to set an annotation confirming the deletion first, and trigger the deletion after that. You can use the prepared `delete shoot` script which takes the Shoot name as first parameter. The namespace can be specified by the second parameter, but it is optional. If you don't state it, it defaults to your namespace (the username you are logged in with to your machine).
 
-```bash
+```bash title="Run in terminal"
 ./hack/usage/delete shoot johndoe-1 johndoe
 ```
 

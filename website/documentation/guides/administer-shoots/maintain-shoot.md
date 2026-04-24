@@ -27,7 +27,7 @@ The following table summarizes what options Gardener offers to maintain these ve
 
 Administrators maintain the allowed target versions that you can update to in the `CloudProfile` for each IaaS-Provider. Users with access to a Gardener project can check supported target versions with:
 
-```bash
+```bash title="Run in terminal"
 kubectl get cloudprofile [IAAS-SPECIFIC-PROFILE] -o yaml
 ```
 
@@ -114,7 +114,7 @@ In the examples for the `CloudProfile` and the shoot cluster specification, only
 
 Let's assume that the Kubernetes versions `1.10.5` and `1.11.0` were added in the following `CloudProfile`:
 
-```yaml
+```yaml title="example.yaml"
 spec:
   kubernetes:
     versions:
@@ -125,7 +125,7 @@ spec:
 
 Before this change, the shoot cluster specification looked like this:
 
-```yaml
+```yaml title="example.yaml"
 spec:
   kubernetes:
     version: 1.10.0
@@ -143,7 +143,7 @@ As a consequence, the shoot cluster is updated to Kubernetes version  `1.10.5` b
 
 Let's assume the following `CloudProfile` exists on the cluster:
 
-```yaml
+```yaml title="example.yaml"
 spec:
   kubernetes:
     versions:
@@ -156,7 +156,7 @@ spec:
 
 Let's assume the shoot cluster has the following specification:
 
-```yaml
+```yaml title="example.yaml"
 spec:
   kubernetes:
     version: 1.10.12
@@ -174,7 +174,7 @@ The shoot cluster specification refers to a Kubernetes version that has an `expi
 
 Let's assume the following `CloudProfile` exists on the cluster:
 
-```yaml
+```yaml title="example.yaml"
 spec:
   kubernetes:
     versions:
@@ -187,7 +187,7 @@ spec:
 
 Let's assume the shoot cluster has the following specification:
 
-```yaml
+```yaml title="example.yaml"
 spec:
   kubernetes:
     version: 1.10.12
@@ -205,7 +205,7 @@ The shoot cluster specification refers a Kubernetes version that has an `expirat
 
 Let's assume the following `CloudProfile` exists on the cluster:
 
-```yaml
+```yaml title="example.yaml"
 spec:
   machineImages:
   - name: coreos
@@ -218,7 +218,7 @@ spec:
 
 Let's assume the shoot cluster has the following specification:
 
-```yaml
+```yaml title="example.yaml"
 spec:
   provider:
     type: aws

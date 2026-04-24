@@ -15,7 +15,7 @@ Many Dockerfiles use the `FROM package:latest` pattern at the top of their Docke
 
 ### Bad Dockerfile
 
-```Dockerfile
+```Dockerfile title="Dockerfile"
 FROM alpine
 ```
 
@@ -25,7 +25,7 @@ While simple, using the latest tag for an image means that your build can sudden
 
 A digest takes the place of the tag when pulling an image. This will ensure that your Dockerfile remains immutable.
 
-```Dockerfile
+```Dockerfile title="Dockerfile"
 FROM alpine@sha256:7043076348bf5040220df6ad703798fd8593a0918d06d3ce30c6c93be117e430
 ```
 
@@ -45,7 +45,7 @@ Running `apt-get update` as a single line entry will get cached by the build and
 
 Building a small container image will reduce the time needed to start or restart pods. An image based on the popular [Alpine Linux project](http://alpinelinux.org/) is much smaller than most distribution based images (~5MB).  For most popular languages and products, there is usually an official Alpine Linux image, e.g., [golang](https://hub.docker.com/_/golang/), [nodejs](https://hub.docker.com/_/node/), and [postgres](https://hub.docker.com/_/postgres/).
 
-```bash
+```bash title="Run in terminal"
 $  docker images
 REPOSITORY                                                      TAG                     IMAGE ID            CREATED             SIZE
 postgres                                                        9.6.9-alpine            6583932564f8        13 days ago         39.26 MB

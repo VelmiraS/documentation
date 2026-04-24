@@ -40,7 +40,7 @@ To create a Gardener-managed Kubernetes cluster with GPU-enabled worker nodes, y
 
 Here's an example `shoot` manifest that defines a worker pool with AWS `g4dn.xlarge` instances running Garden Linux:
 
-```yaml
+```yaml title="example.yaml"
 apiVersion: core.gardener.cloud/v1beta1
 kind: Shoot
 metadata:
@@ -94,14 +94,14 @@ The recommended installation method uses the NVIDIA Helm chart with Garden Linux
 
 1. **Add the NVIDIA Helm repository:**
 
-   ```bash
+   ```bash title="Run in terminal"
    helm repo add nvidia https://helm.ngc.nvidia.com/nvidia
    helm repo update
    ```
 
 2. **Install the operator with Garden Linux configuration:**
 
-   ```bash
+   ```bash title="Run in terminal"
    helm upgrade --install --create-namespace -n gpu-operator gpu-operator nvidia/gpu-operator \
      --values https://raw.githubusercontent.com/gardenlinux/gardenlinux-nvidia-installer/refs/heads/main/helm/gpu-operator-values.yaml
    ```
@@ -110,7 +110,7 @@ The recommended installation method uses the NVIDIA Helm chart with Garden Linux
 
 After installation completes, verify that GPU resources are available to Kubernetes:
 
-```bash
+```bash title="Run in terminal"
 # Check that GPU resources are visible
 kubectl describe nodes | grep "nvidia.com/gpu"
 
@@ -127,7 +127,7 @@ You should see `nvidia.com/gpu` listed in the `Capacity` and `Allocatable` resou
 
 To confirm everything is working, deploy a simple pod that requests a GPU and runs `nvidia-smi`:
 
-```yaml
+```yaml title="gpu-test-pod.yaml"
 apiVersion: v1
 kind: Pod
 metadata:
@@ -145,7 +145,7 @@ spec:
 
 Apply and check the logs:
 
-```bash
+```bash title="Run in terminal"
 kubectl apply -f gpu-test-pod.yaml
 kubectl logs gpu-test
 ```
@@ -181,7 +181,7 @@ The DCGM Exporter service is available at `nvidia-dcgm-exporter.gpu-operator.svc
 
 If you're using **Prometheus Operator**, you can create a `ServiceMonitor` to automatically configure scraping:
 
-```yaml
+```yaml title="example.yaml"
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
@@ -209,7 +209,7 @@ You can use GPU metrics to autoscale your AI/ML workloads with a HorizontalPodAu
 
 HPA autoscaling with custom GPU metrics requires a complete metrics pipeline. Understanding this architecture is crucial:
 
-```
+```text title="Output"
 DCGM Exporter → Prometheus → prometheus-adapter → custom.metrics.k8s.io API → HPA
 ```
 
@@ -232,7 +232,7 @@ The complete setup involves four main components:
 1. **ServiceMonitor**: Configure Prometheus to scrape DCGM Exporter metrics (see ["Integrating with Your Monitoring Stack"](#integrating-with-your-monitoring-stack) above)
 
 2. **PrometheusRule**: Create recording rules to aggregate raw DCGM metrics into stable, pod-level custom metrics:
-   ```yaml
+   ```yaml title="example.yaml"
    apiVersion: monitoring.coreos.com/v1
    kind: PrometheusRule
    metadata:
@@ -247,7 +247,7 @@ The complete setup involves four main components:
    ```
 
 3. **Prometheus Adapter**: Deploy prometheus-adapter to expose Prometheus metrics via the `custom.metrics.k8s.io` API:
-   ```bash
+   ```bash title="Run in terminal"
    helm install prometheus-adapter prometheus-community/prometheus-adapter \
      --namespace monitoring \
      --set prometheus.url=http://prometheus-server.monitoring.svc \
@@ -257,7 +257,7 @@ The complete setup involves four main components:
    ```
 
 4. **HPA**: Configure an HPA to use the custom GPU metric for scaling decisions:
-   ```yaml
+   ```yaml title="example.yaml"
    apiVersion: autoscaling/v2
    kind: HorizontalPodAutoscaler
    metadata:
@@ -288,7 +288,7 @@ For more flexible and fine-grained GPU management beyond simple device counts, y
 
 To enable DRA, activate the corresponding feature gates in your `shoot` manifest:
 
-```yaml
+```yaml title="example.yaml"
 apiVersion: core.gardener.cloud/v1beta1
 kind: Shoot
 spec:
@@ -361,7 +361,7 @@ For a complete example, see the [AI Inference example](https://github.com/garden
 
 **Driver pod fails to start:**
 
-```bash
+```bash title="Run in terminal"
 # Check driver pod logs
 kubectl logs -n gpu-operator -l app=nvidia-driver-daemonset
 
@@ -371,7 +371,7 @@ helm get values gpu-operator -n gpu-operator
 
 **GPU resources not visible:**
 
-```bash
+```bash title="Run in terminal"
 # Check device plugin status
 kubectl get pods -n gpu-operator -l app=nvidia-device-plugin-daemonset
 kubectl logs -n gpu-operator -l app=nvidia-device-plugin-daemonset
@@ -384,7 +384,7 @@ kubectl get pods -n gpu-operator | grep nvidia-driver
 
 This is normal behavior during driver installation. Components wait for the driver to be ready before starting. Driver installation can take 5-15 minutes depending on network speed and node resources.
 
-```bash
+```bash title="Run in terminal"
 # Monitor driver installation progress
 kubectl logs -n gpu-operator -l app=nvidia-driver-daemonset -f
 ```
@@ -393,7 +393,7 @@ kubectl logs -n gpu-operator -l app=nvidia-driver-daemonset -f
 
 **Pod stuck in Pending state:**
 
-```bash
+```bash title="Run in terminal"
 # Check if GPU resources are available
 kubectl describe node <gpu-node-name> | grep -A 5 "Allocated resources"
 
@@ -405,7 +405,7 @@ kubectl describe pod <pod-name>
 
 Ensure your pod spec includes a GPU resource request:
 
-```yaml
+```yaml title="example.yaml"
 resources:
   limits:
     nvidia.com/gpu: 1

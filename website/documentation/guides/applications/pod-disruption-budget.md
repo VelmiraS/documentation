@@ -45,7 +45,7 @@ Misconfiguration of the PDB could block the cluster upgrade or node deletion pro
 - Only 1 replica is running: there is no `replicaCount` setup  or `replicaCount` for the Kubernetes controllers is set to 1
 - PDB configuration
 
-  ```yaml
+  ```yaml title="example.yaml"
     spec:
       minAvailable: 1
   ```
@@ -59,14 +59,14 @@ In Kubernetes, a HorizontalPodAutoscaler automatically updates a workload resour
 - There is no `replicaCount` setup or `replicaCount` for the Kubernetes controllers is set to 1
 - PDB configuration
 
-  ```yaml
+  ```yaml title="example.yaml"
     spec:
       minAvailable: 1
   ```
 
 - HPA configuration
 
-  ```yaml
+  ```yaml title="example.yaml"
     spec:
       minReplicas: 1
   ```

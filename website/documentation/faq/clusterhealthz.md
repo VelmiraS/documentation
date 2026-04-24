@@ -12,7 +12,7 @@ The endpoint is secured, therefore you need to authenticate via basic auth or cl
 - Fetch the shoot resource of your cluster via the programmatic API of the Gardener and get the availability information from the status.
 You need a kubeconfig for the Garden cluster, which you can get via the Gardener dashboard. Then you could fetch your shoot resource and query for the availability information via:
 
-```sh
+```sh title="Run in terminal"
 
 kubectl get shoot <shoot-name> -o json | jq -r '.status.conditions[] | select(.type=="APIServerAvailable")'
 

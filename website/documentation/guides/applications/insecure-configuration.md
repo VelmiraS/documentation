@@ -44,7 +44,7 @@ Here is a summary of the findings:
 In most configurations, different components connect directly to the Kubernetes API server, often using a `kubeconfig` with a client
 certificate. The API server is started with the flag:
 
-```bash
+```bash title="Run in terminal"
 /hyperkube apiserver --client-ca-file=/srv/kubernetes/ca/ca.crt ...
 ```
 
@@ -54,7 +54,7 @@ The API server will check whether the client certificate presented by kubectl, k
 
 However, it is possible to configure the API server differently for use with an intermediate authenticating proxy. The proxy will authenticate the client with its own custom method and then issue HTTP requests to the API server with additional HTTP headers specifying the user name and group name. The API server should only accept HTTP requests with HTTP headers from a legitimate proxy. To allow the API server to check incoming requests, you need pass on a list of certificate authorities (CAs) to it. Requests coming from a proxy are only accepted if they use a client certificate that is signed by one of the CAs of that list.
 
-```bash
+```bash title="Run in terminal"
 --requestheader-client-ca-file=/srv/kubernetes/ca/ca-proxy.crt
 --requestheader-username-headers=X-Remote-User
 --requestheader-group-headers=X-Remote-Group

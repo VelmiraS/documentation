@@ -6,7 +6,7 @@ title: How do you add K8S feature gates to a shoot cluster?
 
 In order to add a feature gate, add it as `enabled` to the appropriate section of the `shoot.yaml` file:
 
-```yaml
+```yaml title="example.yaml"
 SectionName:
     featureGates:
         SomeKubernetesFeature: true

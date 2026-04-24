@@ -28,7 +28,7 @@ What's the `.bash_profile` then? It's exactly the same, but under a different na
 
 Here is the fantastic time saver that needs to be in your shell profile:
 
-```sh
+```sh title="~/.profile"
 # time save number one. shortcut for kubectl
 #
 alias k="kubectl"
@@ -58,7 +58,7 @@ All the `kubectl` [tab completions](https://kubernetes.io/docs/tasks/tools/insta
 > [!NOTE]
 > If the approach above does not work for you, add the following lines in your ~/.bashrc instead:
 
-```sh
+```sh title="~/.bashrc"
 # time save number one. shortcut for kubectl
 #
 alias k="kubectl"

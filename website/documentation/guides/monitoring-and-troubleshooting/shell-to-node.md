@@ -76,7 +76,7 @@ The [Gardener ops-toolbelt](https://github.com/gardener/ops-toolbelt) can be use
 
 The easiest way to use the [Gardener ops-toolbelt](https://github.com/gardener/ops-toolbelt) is to execute the [`ops-pod` script](https://github.com/gardener/ops-toolbelt/blob/master/hacks/ops-pod) in the `hacks` folder. To get root shell access to a node, execute the aforementioned script by supplying the target node name as an argument:
 
-```sh
+```sh title="Run in terminal"
 <path-to-ops-toolbelt-repo>/hacks/ops-pod <target-node>
 ```
 
@@ -86,7 +86,7 @@ Alternatively, a pod can be [assigned](https://kubernetes.io/docs/concepts/confi
 
 For instance, you can use the following pod manifest, after changing `<target-node-name>` with the name of the node you want this pod attached to:
 
-```yaml
+```yaml title="example.yaml"
 apiVersion: v1
 kind: Pod
 metadata:
@@ -135,7 +135,7 @@ Gardener uses the [Machine Controller Manager](https://github.com/gardener/machi
 
 The instance / node name can be obtained from the `Machine` `.status` field:
 
-```sh
+```sh title="Run in terminal"
 kubectl get machine <machine-name> -o json | jq -r .status.node
 ```
 
@@ -143,7 +143,7 @@ This is all the information needed to go ahead and use `gardenctl ssh` to get a 
 
 Get the identifier of the instance via:
 
-```sh
+```sh title="Run in terminal"
 kubectl get machine <machine-name> -o json | jq -r .spec.providerID // e.g aws:///eu-north-1/i-069733c435bdb4640
 ```
 
@@ -163,19 +163,19 @@ Use the following commands:
 
 1. First, target a Garden cluster containing all the Shoot definitions.
 
-```sh
+```sh title="Run in terminal"
 gardenctl target garden <target-garden>
 ```
 
 1. Target an available Shoot by name. This sets up the context, configures the `kubeconfig` file of the Shoot cluster and downloads the cloud provider credentials. Subsequent commands will execute in this context.
 
-```sh
+```sh title="Run in terminal"
 gardenctl target shoot <target-shoot>
 ```
 
 1. This uses the cloud provider credentials to spin up the bastion and to open a shell on the target instance.
 
-```sh
+```sh title="Run in terminal"
 gardenctl ssh <target-node>
 ```
 
@@ -204,19 +204,19 @@ This guide demonstrates the setup of a bastion on AWS.
 - Make sure that port 22 on the target instance is open (default for Gardener deployed instances).
   - Extract security group via:
 
-  ```sh
+  ```sh title="Run in terminal"
   aws ec2 describe-instances --instance-ids <instance-id>
   ```
 
   - Check for rule that allows inbound connections on port 22:
 
-  ```sh
+  ```sh title="Run in terminal"
   aws ec2 describe-security-groups --group-ids=<security-group-id>
   ```
 
   - If not available, create the rule with the following comamnd:
 
-  ```sh
+  ```sh title="Run in terminal"
   aws ec2 authorize-security-group-ingress --group-id <security-group-id>  --protocol tcp --port 22 --cidr 0.0.0.0/0
   ```
 
@@ -224,31 +224,31 @@ This guide demonstrates the setup of a bastion on AWS.
 
 1. The common name of the security group is `<shoot-name>-bsg`. Create the security group:
 
-  ```sh
+  ```sh title="Run in terminal"
   aws ec2 create-security-group --group-name <bastion-security-group-name>  --description ssh-access --vpc-id <VPC-ID>
   ```
 
 1. Optionally, create identifying tags for the security group:
 
-  ```sh
+  ```sh title="Run in terminal"
   aws ec2 create-tags --resources <bastion-security-group-id> --tags Key=component,Value=<tag>
   ```
 
 1. Create a permission in the bastion security group that allows ssh access on port 22:
 
-  ```sh
+  ```sh title="Run in terminal"
   aws ec2 authorize-security-group-ingress --group-id <bastion-security-group-id>  --protocol tcp --port 22 --cidr 0.0.0.0/0
   ```
 
 1. Create an IAM role for the bastion instance with the name `<shoot-name>-bastions`:
 
-  ```sh
+  ```sh title="Run in terminal"
   aws iam create-role --role-name <shoot-name>-bastions
   ```
 
   The content should be:
 
-``` json
+``` json title="example.json"
 {
 "Version": "2012-10-17",
 "Statement": [
@@ -267,13 +267,13 @@ This guide demonstrates the setup of a bastion on AWS.
 
 1. Create the instance profile and name it `<shoot-name>-bastions`:
 
-  ```sh
+  ```sh title="Run in terminal"
   aws iam create-instance-profile --instance-profile-name <name>
   ```
 
 1. Add the created role to the instance profile:
 
-  ```sh
+  ```sh title="Run in terminal"
   aws iam add-role-to-instance-profile --instance-profile-name <instance-profile-name> --role-name <role-name>
   ```
 
@@ -287,14 +287,14 @@ Create a user `gardener` that has the same Gardener-generated public ssh key as 
   The name is:  `<shoot-name>-ssh-publickey`.
   Get the key via:
 
-  ```sh
+  ```sh title="Run in terminal"
   kubectl get secret aws-gvisor.ssh-keypair -o json | jq -r .data.\"id_rsa.pub\"
   ```
 
 1. A script handed over as `user-data` to the bastion `ec2` instance, can be used to create the `gardener` user and add the ssh-key.
   For your convenience, you can use the following script to generate the `user-data`.
 
-``` bash
+``` bash title="Run in terminal"
 #!/bin/bash -eu
 saveUserDataFile () {
   ssh_key=$1
@@ -320,7 +320,7 @@ fi
 
 1. Use the script by handing-over the public ssh-key of the `Shoot` cluster:
 
-  ```sh
+  ```sh title="Run in terminal"
   kubectl get secret aws-gvisor.ssh-keypair -o json | jq -r .data.\"id_rsa.pub\" | ./generate-userdata.sh
   ```
 
@@ -356,7 +356,7 @@ fi
 
 1. Create the bastion instance via:
 
-```sh
+```sh title="Run in terminal"
 ec2 run-instances --iam-instance-profile Name=<bastion-IAM-instance-profile-name> --image-id <image-id>  --count 1 --instance-type t3.nano --key-name <ssh-public-key-name>  --security-group-ids <bastion-security-group-id> --subnet-id <subnet-id> --associate-public-ip-address --user-data <file-path-to-userdata> --tag-specifications ResourceType=instance,Tags=[{Key=Name,Value=<bastion-instance-name>},{Key=component,Value=<mytag>}] ResourceType=volume,Tags=[{Key=component,Value=<mytag>}]"
 ```
 
@@ -366,7 +366,7 @@ Capture the `instance-id` from the response and wait until the `ec2` instance is
 
 1. Save the private key of the ssh-key-pair in a temporary local file for later use:
 
-```sh
+```sh title="Run in terminal"
 umask 077
 
 kubectl get secret <shoot-name>.ssh-keypair -o json | jq -r .data.\"id_rsa\" | base64 -d > id_rsa.key
@@ -374,13 +374,13 @@ kubectl get secret <shoot-name>.ssh-keypair -o json | jq -r .data.\"id_rsa\" | b
 
 1. Use the private ssh key to ssh into the bastion instance:
 
-```sh
+```sh title="Run in terminal"
 ssh -i <path-to-private-key> gardener@<public-bastion-instance-ip> 
 ```
 
 1. If that works, connect from your local terminal to the target instance via the bastion:
 
-```sh
+```sh title="Run in terminal"
 ssh  -i <path-to-private-key> -o ProxyCommand="ssh -W %h:%p -i <private-key> -o IdentitiesOnly=yes -o StrictHostKeyChecking=no gardener@<public-ip-bastion>" gardener@<private-ip-target-instance> -o IdentitiesOnly=yes -o StrictHostKeyChecking=no
 ```
 

@@ -55,7 +55,7 @@ Bind the Prometheus service account to the `garden.sapcloud.io:monitoring:promet
 
 Content of `crbinding.yaml`
 
-```yaml
+```yaml title="crbinding.yaml"
 apiVersion: rbac.authorization.k8s.io/v1beta1
 kind: ClusterRoleBinding
 metadata:
@@ -81,7 +81,7 @@ Typically, Prometheus and Grafana are deployed into the same namespace. There is
 
 Content of `values.yaml` for Prometheus:
 
-```yaml
+```yaml title="values.yaml"
 rbac:
   create: false # Already created in Preparation step
 nodeExporter:
@@ -243,7 +243,7 @@ Deploy Grafana via `helm install grafana --namespace <your-prometheus-namespace>
 
 Content of `values.yaml` for Grafana:
 
-```yaml
+```yaml title="values.yaml"
 server:
   ingress:
     enabled: false
@@ -261,13 +261,13 @@ To access the web UI of both applications, use port forwarding of port 9090.
 
 Setup port forwarding for port 9090:
 
-```bash
+```bash title="Run in terminal"
 kubectl port-forward -n <your-prometheus-namespace> <your-prometheus-server-pod> 9090:9090
 ```
 
 Open `http://localhost:9090` in your web browser. Select Graph from the top tab and enter the following expressing to show the overall CPU usage for a server (see [Prometheus Query Examples](https://github.com/infinityworks/prometheus-example-queries/blob/master/README.md)):
 
-```code
+```code title="PromQL query"
 100 * (1 - avg by(instance)(irate(node_cpu{mode='idle'}[5m])))
 ```
 
@@ -279,7 +279,7 @@ Next, you need to enter the server name of your Prometheus deployment. This name
 
 Run
 
-```bash
+```bash title="Run in terminal"
 helm status <your-prometheus-name>
 ```
 

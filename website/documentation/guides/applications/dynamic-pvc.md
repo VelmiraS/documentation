@@ -20,7 +20,7 @@ Define the following Kubernetes resources in a yaml file:
 
 ### PersistentVolumeClaim
 
-```yaml
+```yaml title="postgres_deployment.yaml"
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
@@ -38,7 +38,7 @@ This defines a PVC using the storage class `default`. Storage classes abstract f
 
 The default storage class has the annotation **{"storageclass.kubernetes.io/is-default-class":"true"}**.
 
-```bash
+```bash title="Run in terminal"
 
 $ kubectl describe sc default
 Name:            default
@@ -58,7 +58,7 @@ Events:                <none>
 A Persistent Volume is automatically created when it is dynamically provisioned. In the following example, the PVC is defined 
 as "postgresdb-pvc", and a corresponding PV "pvc-06c81c30-72ea-11e8-ada2-aa3b2329c8bb" is created and associated with the PVC automatically.
 
-```bash
+```bash title="Run in terminal"
 $ kubectl create -f .\postgres_deployment.yaml
 persistentvolumeclaim "postgresdb-pvc" created
 
@@ -79,7 +79,7 @@ On the other hand, a PV with **Retain** policy will not be deleted when the PVC 
 You can use the `kubectl patch` command to change the reclaim policy as described in [Change the Reclaim Policy of a PersistentVolume](https://kubernetes.io/docs/tasks/administer-cluster/change-pv-reclaim-policy/)
 or use `kubectl edit pv <pv-name>` to edit it online as shown below:
 
-```bash
+```bash title="Run in terminal"
 $ kubectl get pv
 NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS    CLAIM                    STORAGECLASS   REASON    AGE
 pvc-06c81c30-72ea-11e8-ada2-aa3b2329c8bb   9Gi        RWO            Delete           Bound     default/postgresdb-pvc   default                  44m
@@ -98,7 +98,7 @@ pvc-06c81c30-72ea-11e8-ada2-aa3b2329c8bb   9Gi        RWO            Retain     
 
 Once a PVC is created, you can use it in your container via `volumes.persistentVolumeClaim.claimName`. In the below example, the PVC **postgresdb-pvc** is mounted as readable and writable, and in `volumeMounts` two paths in the container are mounted to subfolders in the volume.
 
-```yaml
+```yaml title="postgres_deployment.yaml"
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -155,7 +155,7 @@ spec:
 
 To check the mount points in the container:
 
-```bash
+```bash title="Run in terminal"
 $ kubectl get po
 NAME                        READY     STATUS    RESTARTS   AGE
 postgres-7f485fd768-c5jf9   1/1       Running   0          32m
@@ -175,7 +175,7 @@ root@postgres-7f485fd768-c5jf9:/# ls /var/log/postgresql/logs/
 
 In case of a **Delete** policy, deleting a PVC will also delete its associated PV. If **Retain** is the reclaim policy, the PV will change status from **Bound** to **Released** when the PVC is deleted.
 
-```bash
+```bash title="Run in terminal"
 # Check pvc and pv before deletion
 $ kubectl get pvc
 NAME             STATUS    VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   AGE

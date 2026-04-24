@@ -28,7 +28,7 @@ Create a separate `kubeconfig` for each user. One of the big advantages of this 
 The script creates a new `ServiceAccount` with read privileges in the whole cluster (Secrets are excluded).
 To run the script, [Deno](https://deno.land/), a secure TypeScript runtime, must be installed.
 
-```TypeScript
+```TypeScript title="kubeconfig-for-custom-user.ts"
 #!/usr/bin/env -S deno run --allow-run
 
 /*

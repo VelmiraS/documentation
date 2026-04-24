@@ -29,7 +29,7 @@ In order to be able to access the Kubernetes apiserver only from a tailscale VPN
 
 If all went well after the operator installation, you should be able to see the tailscale operator by running `tailscale status`:
 
-```bash
+```bash title="Run in terminal"
 # tailscale status
 ...
 100.83.240.121  tailscale-operator   tagged-devices linux   -
@@ -40,7 +40,7 @@ If all went well after the operator installation, you should be able to see the 
 
 Now you are ready to expose the Kubernetes apiserver in the tailnet by annotating the service which was created by Gardener:
 
-```bash
+```bash title="Run in terminal"
 kubectl annotate -n default kubernetes tailscale.com/expose=true tailscale.com/hostname=kubernetes
 ```
 
@@ -48,7 +48,7 @@ It is required to `kubernetes` as the hostname, because this is part of the cert
 
 After annotating the service, it will be exposed in the tailnet and can be shown by running `tailscale status`:
 
-```bash
+```bash title="Run in terminal"
 # tailscale status
 ...
 100.83.240.121  tailscale-operator   tagged-devices linux   -
@@ -60,7 +60,7 @@ After annotating the service, it will be exposed in the tailnet and can be shown
 
 In order to access the cluster via the VPN, you must modify the kubeconfig to point to the Kubernetes service exposed in the tailnet, by changing the `server` entry to `https://kubernetes`.
 
-```yaml
+```yaml title="example.yaml"
 ---
 apiVersion: v1
 clusters:

@@ -17,14 +17,14 @@ When writing a commit message or a PR title, consider the following guidelines:
 
     Prefer
 
-    ```md
+    ```md title="example.md"
     Add the super cool feature
     Fix the super important issue
     ```
 
     instead of
 
-    ```md
+    ```md title="example.md"
     Added the super cool feature
     Fixed the super important issue
     ```
@@ -33,14 +33,14 @@ When writing a commit message or a PR title, consider the following guidelines:
 
     Use
 
-    ```md
+    ```md title="example.md"
     Deploy a `Pod`
     Add deprecation notice for `SecretBinding`s
     ```
 
     instead of
 
-    ```md
+    ```md title="example.md"
     Deploy a pod
     Added deprecation notice for "secretBinding"
     ```
@@ -49,7 +49,7 @@ When writing a commit message or a PR title, consider the following guidelines:
 
 It is best to give all the necessary details in the PR description in order to help out the reviewers understand your changes and why you are proposing them. Here is the template that you will need to fill out:
 
-```md
+```md title="example.md"
 **What this PR does / why we need it**:
 <!-- Describe the purpose of this PR and what changes have been proposed in it -->
 **Which issue(s) this PR fixes**:

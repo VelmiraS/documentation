@@ -32,7 +32,7 @@ The standard for adding images to a topic is to use markdown's `![caption](image
 
 Example:
 
-```html
+```html title="example.html"
 <picture>
     <!-- default, laptop-width-L max 1200px -->
     <source srcset="image-link"

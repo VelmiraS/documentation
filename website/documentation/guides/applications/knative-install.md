@@ -38,7 +38,7 @@ Knative requires a Kubernetes cluster v1.15 or newer.
 
 You can create your cluster using `kubectl` CLI by providing a cluster specification yaml file. You can find an example for GCP in the [gardener/gardener repository](https://github.com/gardener/gardener/blob/master/example/90-shoot.yaml). Make sure the namespace matches that of your project. Then just apply the prepared so-called "shoot" cluster CRD with kubectl:
 
-```sh
+```sh title="Run in terminal"
 kubectl apply --filename my-cluster.yaml
 ```
 
@@ -49,7 +49,7 @@ The easier alternative is to create the cluster following the cluster creation w
 
 You can now download the kubeconfig for your freshly created cluster in the Gardener dashboard or via the CLI as follows:
 
-```sh
+```sh title="Run in terminal"
 kubectl --namespace shoot--my-project--my-cluster get secret kubecfg --output jsonpath={.data.kubeconfig} | base64 --decode > my-cluster.yaml
 ```
 
@@ -73,14 +73,14 @@ The following commands install all available Knative components as well as the s
 
 1. If you are upgrading from Knative 0.3.x: Update your domain and static IP address to be associated with the LoadBalancer `istio-ingressgateway` instead of `knative-ingressgateway`. Then run the following to clean up leftover resources:
 
-   ```bash
+   ```bash title="Run in terminal"
    kubectl delete svc knative-ingressgateway -n istio-system
    kubectl delete deploy knative-ingressgateway -n istio-system
    ```
 
    If you have the Knative Eventing Sources component installed, you will also need to delete the following resource before upgrading:
 
-   ```bash
+   ```bash title="Run in terminal"
    kubectl delete statefulset/controller-manager -n knative-sources
    ```
 
@@ -88,7 +88,7 @@ The following commands install all available Knative components as well as the s
 
 1. To install Knative, first install the CRDs by running the `kubectl apply` command once with the `-l knative.dev/crd-install=true` flag. This prevents race conditions during the install, which cause intermittent errors:
 
-   ```bash
+   ```bash title="Run in terminal"
    kubectl apply --selector knative.dev/crd-install=true \
    --filename https://github.com/knative/serving/releases/download/v0.12.1/serving.yaml \
    --filename https://github.com/knative/eventing/releases/download/v0.12.1/eventing.yaml \
@@ -97,7 +97,7 @@ The following commands install all available Knative components as well as the s
 
 1. To complete the installation of Knative and its dependencies, run the `kubectl apply` command again, this time without the `--selector` flag:
 
-   ```bash
+   ```bash title="Run in terminal"
    kubectl apply --filename https://github.com/knative/serving/releases/download/v0.12.1/serving.yaml \
    --filename https://github.com/knative/eventing/releases/download/v0.12.1/eventing.yaml \
    --filename https://github.com/knative/serving/releases/download/v0.12.1/monitoring.yaml
@@ -105,7 +105,7 @@ The following commands install all available Knative components as well as the s
 
 1. Monitor the Knative components until all of the components show a `STATUS` of `Running`:
 
-   ```bash
+   ```bash title="Run in terminal"
    kubectl get pods --namespace knative-serving
    kubectl get pods --namespace knative-eventing
    kubectl get pods --namespace knative-monitoring
@@ -115,7 +115,7 @@ The following commands install all available Knative components as well as the s
 
 1. Fetch the external IP or CNAME of the knative-ingressgateway:
 
-```bash
+```bash title="Run in terminal"
 kubectl --namespace istio-system get service knative-ingressgateway
 NAME                     TYPE           CLUSTER-IP      EXTERNAL-IP     PORT(S)                                      AGE
 knative-ingressgateway   LoadBalancer   100.70.219.81   35.233.41.212   80:32380/TCP,443:32390/TCP,32400:32400/TCP   4d
@@ -123,7 +123,7 @@ knative-ingressgateway   LoadBalancer   100.70.219.81   35.233.41.212   80:32380
 
 1. Create a wildcard DNS entry in your custom domain to point to the above IP or CNAME:
 
-```sh
+```sh title="Run in terminal"
 *.knative.<my domain> == A 35.233.41.212
 # or CNAME if you are on AWS
 *.knative.<my domain> == CNAME a317a278525d111e89f272a164fd35fb-1510370581.eu-central-1.elb.amazonaws.com
@@ -131,7 +131,7 @@ knative-ingressgateway   LoadBalancer   100.70.219.81   35.233.41.212   80:32380
 
 1. Adapt your Knative config-domain (set your domain in the data field):
 
-```bash
+```bash title="Run in terminal"
 kubectl --namespace knative-serving get configmaps config-domain --output yaml
 apiVersion: v1
 data:
@@ -155,7 +155,7 @@ Get started with Knative Eventing by walking through one of the [Eventing Sample
 
 Use the Gardener dashboard to delete your cluster, or execute the following with kubectl pointing to your `garden-my-project.yaml` kubeconfig:
 
-```bash
+```bash title="Run in terminal"
 kubectl --kubeconfig garden-my-project.yaml --namespace garden--my-project annotate shoot my-cluster confirmation.gardener.cloud/deletion=true
 
 kubectl --kubeconfig garden-my-project.yaml --namespace garden--my-project delete shoot my-cluster

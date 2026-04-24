@@ -27,7 +27,7 @@ The Preparing phase introduces new keys while the old ones are still valid.
 Users can safely exchange keys / CA bundles wherever they are used.
 It is possible to start the preparation by annotating the shoot resource accordingly:
 
-```bash
+```bash title="Run in terminal"
 kubectl -n <shoot-namespace> annotate shoot <shoot-name> gardener.cloud/operation=rotate-credentials-start
 ```
 
@@ -36,7 +36,7 @@ kubectl -n <shoot-namespace> annotate shoot <shoot-name> gardener.cloud/operatio
 Afterward, the Completing phase will invalidate the old keys / CA bundles.
 Annotate the shoot resource accordingly:
 
-```bash
+```bash title="Run in terminal"
 kubectl -n <shoot-namespace> annotate shoot <shoot-name> gardener.cloud/operation=rotate-credentials-complete
 ```
 

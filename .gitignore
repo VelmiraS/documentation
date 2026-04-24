@@ -153,3 +153,5 @@ dist
 !website/blog/2025/06/manifests/otel-collectors/*.yaml
 !website/blog/2025/06/manifests/otel-prometheus/*.yaml
 !website/blog/2025/06/manifests/otel-victorialogs/*.yaml
+# Claude Code local session data
+.claude/

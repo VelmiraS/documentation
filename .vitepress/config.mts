@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { codeTitlePlugin } from './plugins/code-title'
 import { fileURLToPath, URL, pathToFileURL } from 'node:url'
 import blogSidebar from './theme/blog-sidebar.ts'
 import {communitySidebar} from "./theme/community-sidebar.ts";
@@ -97,6 +98,7 @@ export default defineConfig({
         tokens[idx].attrSet('v-pre', '')
         return defaultCodeInline(tokens, idx, options, env, self)
       }
+      md.use(codeTitlePlugin)
     },
   }
 }

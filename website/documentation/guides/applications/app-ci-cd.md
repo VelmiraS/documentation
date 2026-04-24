@@ -34,17 +34,17 @@ Get the `kubeconfig` from the "My Accounts" page in the Gardener Dashboard to ac
 This is another YAML file, distinct from the `Shoot` cluster-specific file.
 
 1. **Set your shell to use the Garden cluster kubeconfig:**
-  ```bash
+  ```bash title="Run in terminal"
   export KUBECONFIG=/path/to/kubeconfig-garden-somename.yaml
   ```
 
 2. **List your `Shoot` clusters:**
-  ```bash
+  ```bash title="Run in terminal"
   kubectl get shoot
   ```
 
 3. **Save your `Shoot` cluster name for later use:**
-  ```bash
+  ```bash title="Run in terminal"
   MY_SHOOT_NAME=$(kubectl get shoot -o jsonpath='{.items[0].metadata.name}')
   echo $MY_SHOOT_NAME
   ```
@@ -59,7 +59,7 @@ The Kubernetes namespace you'll need is composed of `garden-$YOUR_PROJECT_NAME`.
 
 To retrieve your `Project` namespace, run:
 
-```bash
+```bash title="Run in terminal"
 MY_PROJECT_NAMESPACE=$(kubectl get shoot $MY_SHOOT_NAME -o jsonpath='{.metadata.namespace}')
 echo $MY_PROJECT_NAMESPACE
 ```
@@ -71,7 +71,7 @@ This will store the correct namespace in the `MY_PROJECT_NAMESPACE` variable for
 To enable structured authentication, create a `ConfigMap` in the *Garden Cluster*. Use the following example as a template:
 
 `01_cm.yaml`:
-```yaml
+```yaml title="01_cm.yaml"
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -102,13 +102,13 @@ If you want to restrict authentication to a single repository, you can also add 
 
 Apply the resource with the `kubeconfig` set to the *Garden Cluster*:
 
-```bash
+```bash title="Run in terminal"
 kubectl apply -f 01_cm.yaml
 ```
 
 Next, you'll need to configure this `ConfigMap` to be used for Structured Authentication by your `Shoot` cluster, which you can do using this patch command:
 
-```bash
+```bash title="Run in terminal"
 kubectl patch shoot $MY_SHOOT_NAME \
   --type merge \
   --namespace $MY_PROJECT_NAMESPACE \
@@ -119,7 +119,7 @@ After applying this patch, Gardener will begin reconciling your `Shoot` cluster.
 This process may take a few minutes to complete.
 You can monitor the progress by checking the current status:
 
-```bash
+```bash title="Run in terminal"
 kubectl get shoot $MY_SHOOT_NAME --watch
 ```
 
@@ -127,7 +127,7 @@ kubectl get shoot $MY_SHOOT_NAME --watch
 
 Switch your `kubectl` to use the `kubeconfig` specific to your `Shoot` cluster:
 
-```bash
+```bash title="Run in terminal"
 export KUBECONFIG=/path/to/kubeconfig-gardenlogin--YOUR_PROJECT--$MY_SHOOT_NAME.yaml
 ```
 
@@ -135,7 +135,7 @@ For each GitHub repository, create a dedicated `Role` and `RoleBinding` in your 
 For example, if your workflow only needs to update a deployment's container image, restrict access to just that resource:
 
 `02_role.yaml`:
-```yaml
+```yaml title="02_role.yaml"
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
@@ -148,7 +148,7 @@ rules:
 ```
 
 `03_rb.yaml`:
-```yaml
+```yaml title="03_rb.yaml"
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
@@ -169,7 +169,7 @@ For example, it might look something like this:
 
 `"github.com:123456789:123456789:your-org/your-app:ref:refs/heads/main"`
 
-```bash
+```bash title="Run in terminal"
 kubectl apply -f 02_role.yaml
 kubectl apply -f 03_rb.yaml
 ```
@@ -183,7 +183,7 @@ To securely access your cluster from GitHub Actions, use the [kubernetes-auth ac
 Below is an example workflow you can tailor to your environment.
 Adjust the parameters as needed to match your cluster and deployment setup:
 
-```yaml
+```yaml title="example.yaml"
 name: CI
 
 on:
@@ -228,7 +228,7 @@ For help with `server-ca-discovery-url`, see: [Retrieve the CA of a shoot cluste
 
 To obtain your `Shoot` cluster's UID, simply run:
 
-```bash
+```bash title="Run in terminal"
 kubectl get shoot NAME -o jsonpath='{.metadata.uid}'
 ```
 

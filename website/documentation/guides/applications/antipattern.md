@@ -23,7 +23,7 @@ Use `RUN groupadd -r anygroup && useradd -r -g anygroup myuser` to create a grou
 
 For example:
 
-```
+```dockerfile title="Dockerfile"
 ARG GF_UID="500"
 ARG GF_GID="500"
 

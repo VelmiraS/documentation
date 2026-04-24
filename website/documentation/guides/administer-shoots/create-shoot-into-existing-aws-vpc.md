@@ -24,7 +24,7 @@ Gardener won't delete any manually created (unmanaged) resources in your cloud p
 
 The `aws configure` command is a convenient way to setup your AWS CLI. It will prompt you for your credentials and settings which will be used in the following AWS CLI invocations:
 
-```bash
+```bash title="Run in terminal"
 aws configure
 AWS Access Key ID [None]: <ACCESS_KEY_ID>
 AWS Secret Access Key [None]: <SECRET_ACCESS_KEY>
@@ -36,7 +36,7 @@ Default output format [None]: <DEFAULT_OUTPUT_FORMAT>
 
 Create the VPC by running the following command:
 
-```bash
+```bash title="Run in terminal"
 aws ec2 create-vpc --cidr-block <cidr-block>
 {
   "Vpc": {
@@ -63,7 +63,7 @@ aws ec2 create-vpc --cidr-block <cidr-block>
 
 Gardener requires the VPC to have enabled [DNS support](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-dns.html), i.e the attributes `enableDnsSupport` and `enableDnsHostnames` must be set to *true*. `enableDnsSupport` attribute is enabled by default, `enableDnsHostnames` - not. Set the `enableDnsHostnames` attribute to *true*:
 
-```bash
+```bash title="Run in terminal"
 aws ec2 modify-vpc-attribute --vpc-id vpc-ff7bbf86 --enable-dns-hostnames
 ```
 
@@ -71,7 +71,7 @@ aws ec2 modify-vpc-attribute --vpc-id vpc-ff7bbf86 --enable-dns-hostnames
 
 Gardener also requires that an internet gateway is attached to the VPC. You can create one by using:
 
-```bash
+```bash title="Run in terminal"
 aws ec2 create-internet-gateway
 {
     "InternetGateway": {
@@ -84,7 +84,7 @@ aws ec2 create-internet-gateway
 
 and attach it to the VPC using:
 
-```bash
+```bash title="Run in terminal"
 aws ec2 attach-internet-gateway --internet-gateway-id igw-c0a643a9 --vpc-id vpc-ff7bbf86
 ```
 
@@ -92,7 +92,7 @@ aws ec2 attach-internet-gateway --internet-gateway-id igw-c0a643a9 --vpc-id vpc-
 
 Prepare your shoot manifest (you could check the [example manifests](https://github.com/gardener/gardener/tree/master/example)). Please make sure that you choose the region in which you had created the VPC earlier (step 2). Also, put your VPC ID in the `.spec.provider.infrastructureConfig.networks.vpc.id` field:
 
-```yaml
+```yaml title="example.yaml"
 spec:
   region: <aws-region-of-vpc>
   provider:
@@ -108,13 +108,13 @@ spec:
 
 Apply your shoot manifest:
 
-```bash
+```bash title="Run in terminal"
 kubectl apply -f your-shoot-aws.yaml
 ```
 
 Ensure that the shoot cluster is properly created:
 
-```bash
+```bash title="Run in terminal"
 kubectl get shoot $SHOOT_NAME -n $SHOOT_NAMESPACE
 NAME           CLOUDPROFILE   VERSION   SEED   DOMAIN           OPERATION   PROGRESS   APISERVER   CONTROL   NODES   SYSTEM   AGE
 <SHOOT_NAME>   aws            1.15.0    aws    <SHOOT_DOMAIN>   Succeeded   100        True        True      True    True     20m

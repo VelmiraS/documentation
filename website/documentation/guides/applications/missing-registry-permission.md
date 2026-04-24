@@ -19,7 +19,7 @@ Two of the most common causes of this problems are specifying the wrong containe
 
 Let's see an example. We'll create a pod named *fail*, referencing a non-existent Docker image:
 
-```sh
+```sh title="Run in terminal"
 kubectl run -i --tty fail --image=tutum/curl:1.123456
 ```
 
@@ -29,7 +29,7 @@ The command doesn't return and you can terminate the process with `Ctrl+C`.
 
 We can then inspect our pods and see that we have one pod with a status of **ErrImagePull** or **ImagePullBackOff**.
 
-```sh
+```sh title="Run in terminal"
 $ (minikube) kubectl get pods
 NAME                      READY     STATUS         RESTARTS   AGE
 client-5b65b6c866-cs4ch   1/1       Running        1          1m
@@ -41,13 +41,13 @@ $ (minikube)
 
 For some additional information, we can `describe` the failing pod.
 
-```sh
+```sh title="Run in terminal"
 kubectl describe pod fail-6667d7685d-7v6w8
 ```
 
 As you can see in the events section, your image can't be pulled:
 
-```sh
+```sh title="Output"
 Name:   fail-6667d7685d-7v6w8
 Namespace: default
 Node:   minikube/192.168.64.10
@@ -85,13 +85,13 @@ If this succeeds, then it probably means that Kubernetes doesn't have the correc
 
 Add the docker registry user/pwd to your cluster:
 
-```sh
+```sh title="Run in terminal"
 kubectl create secret docker-registry dockersecret --docker-server=https://index.docker.io/v1/ --docker-username=<username> --docker-password=<password> --docker-email=<email>
 ```
 
 If the exact image tag fails, then I will test without an explicit image tag:
 
-```sh
+```sh title="Run in terminal"
 docker pull tutum/curl
 ```
 

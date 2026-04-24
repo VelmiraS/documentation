@@ -69,13 +69,13 @@ Create a tenant in an OIDC compatible Identity Provider. For simplicity, we use 
 
 1. Install the `kubectl` plugin [oidc-login](https://github.com/int128/kubelogin). We highly recommend the [krew](https://github.com/kubernetes-sigs/krew) installation tool, which also makes other plugins easily available.
 
-    ```console
+    ```console title="Run in terminal"
     kubectl krew install oidc-login
     ```
 
     The response looks like this:
 
-    ```console
+    ```console title="Output"
     Updated the local copy of plugin index.
     Installing plugin: oidc-login
     CAVEATS:
@@ -88,13 +88,13 @@ Create a tenant in an OIDC compatible Identity Provider. For simplicity, we use 
 
 1. Prepare a `kubeconfig` for later use:
 
-    ```console
+    ```console title="Run in terminal"
     cp ~/.kube/config ~/.kube/config-oidc
     ```
 
 1. Modify the configuration of `~/.kube/config-oidc` as follows:
 
-    ```yaml
+    ```yaml title="config-oidc"
     apiVersion: v1
     kind: Config
 
@@ -130,7 +130,7 @@ To test our OIDC-based authentication, the context `shoot--project--mycluster` o
 Create a `AuthenticationConfiguration` configmap in the project's namespace.
 For more options, check out [Gardener Structured Authentication](https://gardener.cloud/docs/gardener/shoot/shoot_access/#structured-authentication) and [Kubernetes Structured Authentication](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#using-authentication-configuration) documentation.
 
-```yaml
+```yaml title="example.yaml"
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -153,7 +153,7 @@ data:
 
 Modify the shoot cluster YAML as follows, using the client ID and the domain (as issuer) from the settings of the client application you created in Auth0:
 
-```yaml
+```yaml title="example.yaml"
 kind: Shoot
 apiVersion: garden.sapcloud.io/v1beta1
 metadata:
@@ -176,7 +176,7 @@ In Auth0, you created a user with a verified email address, `test@test.com` in o
 > [!IMPORTANT]
 > Do not forget to add the unique prefix to the name of the user.
 
-```yaml
+```yaml title="example.yaml"
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
@@ -197,7 +197,7 @@ As administrator, apply the cluster role binding in your shoot cluster.
 
 1. To step into the shoes of your user, use the prepared `kubeconfig` file `~/.kube/config-oidc`, and switch to the context that uses `oidc-login`:
 
-    ```console
+    ```console title="Run in terminal"
     cd ~/.kube
     export KUBECONFIG=$(pwd)/config-oidc
     kubectl config use-context `shoot--project--mycluster`
@@ -205,7 +205,7 @@ As administrator, apply the cluster role binding in your shoot cluster.
 
 1. `kubectl` delegates the authentication to plugin `oidc-login` the first time the user uses `kubectl` to contact the API server, for example:
 
-    ```console
+    ```console title="Run in terminal"
     kubectl get all
     ```
 
@@ -217,7 +217,7 @@ As administrator, apply the cluster role binding in your shoot cluster.
 
     You should get a successful response from the API server:
 
-    ```
+    ``` title="Output"
     Opening in existing browser session.
     NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
     service/kubernetes   ClusterIP   100.64.0.1   <none>        443/TCP   86m
@@ -233,25 +233,25 @@ As administrator, apply the cluster role binding in your shoot cluster.
 
     - The response for the following commands should be `no`:
 
-      ```sh
+      ```sh title="Run in terminal"
       kubectl auth can-i create clusterrolebindings
       ```
 
-      ```sh
+      ```sh title="Run in terminal"
       kubectl auth can-i get secrets
       ```
 
-      ```sh
+      ```sh title="Run in terminal"
       kubectl auth can-i describe secrets
       ```
 
     - The response for the following commands should be `yes`:
 
-      ```sh
+      ```sh title="Run in terminal"
       kubectl auth can-i list pods
       ```
 
-      ```sh
+      ```sh title="Run in terminal"
       kubectl auth can-i get pods
         ```
 

@@ -14,7 +14,7 @@ In this overview, we want to present two ways to receive alerts for control plan
 
 In the shoot spec it is possible to configure `emailReceivers`. On this email address you will automatically receive email notifications for predefined alerts of your control plane. Such alerts are deployed in the shoot Prometheus and have visibility `owner` or `all`. For more alert details, shoot owners can use this visibility to find these alerts in their shoot Prometheus UI.
 
-```yaml
+```yaml title="example.yaml"
 spec:
   monitoring:
     alerting:

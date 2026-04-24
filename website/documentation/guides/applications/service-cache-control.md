@@ -20,7 +20,7 @@ The Gardener cluster has a built-in configuration for HTTP load balancing called
 
 ## Example Ingress Configuration
 
-```yaml
+```yaml title="example.yaml"
 apiVersion: networking.k8s.io/v1beta1
 kind: Ingress
 metadata:
@@ -59,7 +59,7 @@ Learning how to set the HTTP header or setup a cache buster is left to you, as a
 Here is an example on how to disable the cache control for your ingress, done with an annotation in your
 ingress YAML (during development).
 
-```yaml
+```yaml title="example.yaml"
 ---
 apiVersion: networking.k8s.io/v1beta1
 kind: Ingress

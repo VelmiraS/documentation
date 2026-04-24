@@ -123,7 +123,7 @@ Now, since the backup location is different from the volume location, you need t
 
   <summary>Example Velero deployment</summary>
 
-  ```yaml
+  ```yaml title="example.yaml"
   # Copyright 2017 the Heptio Ark contributors.
   #
   # Licensed under the Apache License, Version 2.0 (the "License");

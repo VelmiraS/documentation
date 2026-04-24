@@ -29,7 +29,7 @@ unable to get content from *namespace1* if you are sitting in *namespace2*.
 
 ## Setup the Namespaces
 
-```bash
+```bash title="Run in terminal"
 # create two namespaces for test purpose
 kubectl create ns customer1
 kubectl create ns customer2
@@ -52,14 +52,14 @@ kubectl expose deployment nginx --port=80 --type=NodePort -n=customer2
 
 Create a pod with *curl* preinstalled inside the namespace *customer1*:
 
-```bash
+```bash title="Run in terminal"
 # create a "bash" pod in one namespace
 kubectl run -i --tty client --image=tutum/curl -n=customer1
 ```
 
 Try to *curl* the exposed nginx server to get the default index.html page. **Execute this in the bash prompt of the pod created above.**
 
-```bash
+```bash title="Run in terminal"
 # get the index.html from the nginx of the namespace "customer1" => success
 curl http://nginx.customer1
 # get the index.html from the nginx of the namespace "customer2" => success
@@ -75,7 +75,7 @@ Both calls are done in a pod within the namespace *customer1* and both nginx ser
 
 Install the **NetworkPolicy** from your shell:
 
-```yaml
+```yaml title="network-policy.yaml"
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -91,7 +91,7 @@ spec:
 - it applies the policy to ALL pods in the named namespace as the `spec.podSelector.matchLabels` is empty and therefore selects all pods.
 - it allows traffic from ALL pods in the named namespace, as `spec.ingress.from.podSelector` is empty and therefore selects all pods.
 
-``` bash
+``` bash title="Run in terminal"
 kubectl apply -f ./network-policy.yaml -n=customer1
 kubectl apply -f ./network-policy.yaml -n=customer2
 ```

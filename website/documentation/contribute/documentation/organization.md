@@ -17,7 +17,7 @@ Documentation that can be affiliated to component is hosted and maintained in th
 
 A good way to organize your documentation is to place it in a 'docs' folder and create separate subfolders per role activity. For example:
 
-```txt
+```txt title="Output"
 repositoryX
 |_ docs
    |_ usage

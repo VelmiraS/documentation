@@ -32,7 +32,7 @@ There are a couple of ways to resolve this, with the recommended one being to **
 
 In order to fix the problem, you can use the following bash script that runs anytime the deployment is updated to create a new tag and push it to the registry.
 
-```sh
+```sh title="script.sh"
 #!/usr/bin/env bash
 
 # Set the docker image name and the corresponding repository

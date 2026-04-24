@@ -26,7 +26,7 @@ In order to make sure there are no version problematic CRDs, please run the scri
 - the returned version of the CR is different than what is maintained in the `status.storedVersions` field of the CRD.
 - the `status.storedVersions` field of the CRD has more than 1 version defined.
 
-```bash
+```bash title="Run in terminal"
 #!/bin/bash
 
 set -e -o pipefail
@@ -82,7 +82,7 @@ For convenience, we have provided the necessary steps below.
     For the sake of an example, let’s consider the two versions `v1beta1` (old) and `v1` (new).
 
     Before:
-    ```bash
+    ```bash title="Output"
     spec:
     versions:
     - name: v1beta1
@@ -95,7 +95,7 @@ For convenience, we have provided the necessary steps below.
     ```
 
     After:
-    ```bash
+    ```bash title="Output"
     spec:
     versions:
     - name: v1beta1
@@ -109,11 +109,11 @@ For convenience, we have provided the necessary steps below.
 
 1. Convert `custom-resources` to the newest version.
 
-    ```bash
+    ```bash title="Run in terminal"
     kubectl get <custom-resource-name> -A -ojson | k apply -f -
     ```
 
 1. Patch the CRD to keep only the latest version under storedVersions.
-    ```bash
+    ```bash title="Run in terminal"
     kubectl patch customresourcedefinitions <crd-name> --subresource='status' --type='merge' -p '{"status":{"storedVersions":["your-latest-cr-version"]}}'
     ```

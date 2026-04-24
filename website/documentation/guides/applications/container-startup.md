@@ -20,7 +20,7 @@ In this tutorial, we demonstrate how to use `InitContainers` in order to orchest
 
 This app represents the minimal example where an application relies on another service or database. In this example, if the application starts before the database is ready, the application will fail as shown below:
 
-```bash
+```bash title="Run in terminal"
 $ kubectl logs webapp-958cf5567-h247n
 time="2018-06-12T11:02:42Z" level=info msg="Connecting to Postgres database using: host=`postgres:5432` dbname=`url_shortener_db` username=`user`\n"
 time="2018-06-12T11:02:42Z" level=fatal msg="failed to start: failed to open connection to database: dial tcp: lookup postgres on 100.64.0.10:53: no such host\n"
@@ -48,7 +48,7 @@ If the `restartPolicy` is set to `Always` (default) in the yaml file, the applic
 
 To avoid such a situation, `InitContainers` can be defined, which are executed prior to the application container. If one of the `InitContainers` fails, the application container won't be triggered.
 
-```yaml
+```yaml title="example.yaml"
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -90,7 +90,7 @@ This also brings the advantage of not having to include unnecessary tools (e.g.,
 
 With introduction of `InitContainers`, in case the database is not available yet, the pod startup will look like similarly to:
 
-```bash
+```bash title="Run in terminal"
 $ kubectl get po -w
 NAME                                READY     STATUS    RESTARTS   AGE
 nginx-deployment-5cc79d6bfd-t9n8h   1/1       Running   0          5d

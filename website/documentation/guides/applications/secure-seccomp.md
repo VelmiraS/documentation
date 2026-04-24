@@ -27,7 +27,7 @@ This guide focuses on creating those profiles via a `DaemonSet`.
 
 Create a file called `seccomp-profile.yaml` with the following content:
 
-```yaml
+```yaml title="seccomp-profile.yaml"
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -51,7 +51,7 @@ data:
 
 Apply the `ConfigMap` in your cluster:
 
-```console
+```console title="Run in terminal"
 $ kubectl apply -f seccomp-profile.yaml
 configmap/seccomp-profile created
 ```
@@ -60,7 +60,7 @@ The next steps is to create the `DaemonSet` Seccomp installer. It's going to cop
 
 Create a file called `seccomp-installer.yaml` with the following content:
 
-```yaml
+```yaml title="seccomp-installer.yaml"
 apiVersion: apps/v1
 kind: DaemonSet
 metadata:
@@ -102,7 +102,7 @@ spec:
 
 Create the installer and wait until it's ready on all `Nodes`:
 
-```console
+```console title="Run in terminal"
 $ kubectl apply -f seccomp-installer.yaml
 daemonset.apps/seccomp-installer created
 
@@ -117,7 +117,7 @@ Finally, we want to create a profile which uses our new Seccomp profile `my-prof
 
 Create a file called `my-seccomp-pod.yaml` with the following content:
 
-```yaml
+```yaml title="my-seccomp-pod.yaml"
 apiVersion: v1
 kind: Pod
 metadata:
@@ -136,7 +136,7 @@ spec:
 
 Create the `Pod` and see that it's running:
 
-```console
+```console title="Run in terminal"
 $ kubectl apply -f my-seccomp-pod.yaml
 pod/seccomp-app created
 
@@ -151,7 +151,7 @@ If an invalid or a non-existing profile is used, then the `Pod` will be stuck in
 
 `broken-seccomp-pod.yaml`:
 
-```yaml
+```yaml title="broken-seccomp-pod.yaml"
 apiVersion: v1
 kind: Pod
 metadata:
@@ -165,7 +165,7 @@ spec:
     image: k8s.gcr.io/pause:3.1
 ```
 
-```console
+```console title="Run in terminal"
 $ kubectl apply -f broken-seccomp-pod.yaml
 pod/broken-seccomp created
 

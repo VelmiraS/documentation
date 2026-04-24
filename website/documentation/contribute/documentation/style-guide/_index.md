@@ -66,7 +66,7 @@ You can use the provided content description files as a template for your own to
 
 Sample codeblock:
 
-```yaml
+```yaml title="example.yaml"
 ---
 title: Getting Started
 description: Guides to get you accustomed with Gardener
@@ -85,7 +85,7 @@ There are a number of [predefined](https://gohugo.io/content-management/front-ma
 - `url` if specified, it will override the default url constructed from the file path to the content. Make sure the url you specify is consistent and meaningful. Prefer short paths. Do not provide redundant URLs!
 - `persona` specifies the type of user the topic is aimed towards. Use only a single persona per topic.
 
-  ```yaml
+  ```yaml title="example.yaml"
   persona: Users / Operators / Developers
   ```
 
@@ -98,7 +98,7 @@ By using a metadata section you can also skip adding a title header or overwrite
 #### Blogs
 
 If you are writing a blog, please add this additional metadata so that it can be shown as intended:
-```yaml
+```yaml title="example.yaml"
 title: Blog Title
 newsSubtitle: October 01, 2025
 authors:

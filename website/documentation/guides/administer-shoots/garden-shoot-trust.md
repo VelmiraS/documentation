@@ -19,7 +19,7 @@ Example use cases:
 
 The minimal shoot configuration requires two annotations:
 
-```yaml
+```yaml title="example.yaml"
 annotations:
     authentication.gardener.cloud/issuer: managed
     authentication.gardener.cloud/trusted: 'true'
@@ -41,7 +41,7 @@ The following components help to enable this feature in the garden cluster:
 
 We will follow an example setup where a shoot will contain a health-reporter workload. It monitors the health status of all shoots in a Gardener project by querying the Garden API.
 
-```bash
+```bash title="Run in terminal"
 # Target shoot cluster
 kubectl create namespace health-reporter
 kubectl create serviceaccount health-reporter -n health-reporter
@@ -53,7 +53,7 @@ By enabling a managed service account issuer, Gardener configures the shoot API 
 
 Add the annotation to your shoot:
 
-```yaml
+```yaml title="example.yaml"
 annotations:
     authentication.gardener.cloud/issuer: managed
 ```
@@ -61,7 +61,7 @@ annotations:
 #### Verification
 Verify in the shoot's status that the `service-account-issuer` is available:
 
-```yaml
+```yaml title="Output"
 status:
   advertisedAddresses:
     - name: service-account-issuer
@@ -71,7 +71,7 @@ status:
 
 We can find the publicly available discovery documents via the OIDC endpoint `{issuer-url}/.well-known/openid-configuration`:
 
-```bash
+```bash title="Run in terminal"
 curl https://discovery.<domain>/projects/<project-name>/shoots/<shoot-uid>/issuer/.well-known/openid-configuration | jq .
 
 {
@@ -93,13 +93,13 @@ The service account tokens issued by the shoot's kube-API server will contain an
 
 You can request a token with the `garden` audience (this must match the audience configured in the OIDC resource that the `garden-shoot-trust-configurator` creates).
 
-```bash
+```bash title="Run in terminal"
 kubectl create token health-reporter -n health-reporter --audience garden
 ```
 
 Decode the JWT to verify its claims:
 
-```json
+```json title="Output"
 {
   "aud": [
     "garden"
@@ -120,7 +120,7 @@ Decode the JWT to verify its claims:
 
 To have the garden cluster trust the shoot's issuer, add the annotation:
 
-```yaml
+```yaml title="example.yaml"
 annotations:
     authentication.gardener.cloud/trusted: 'true'
 ```
@@ -128,7 +128,7 @@ annotations:
 The [`garden-shoot-trust-configurator`](https://github.com/gardener/garden-shoot-trust-configurator) watches for shoots with this annotation and automatically creates OIDC custom resources. These resources are consumed by the [`oidc-webhook-authenticator`](https://github.com/gardener/oidc-webhook-authenticator), which validates tokens presented to the Gardener API server.
 
 In essence, this will create the following OIDC resource in the garden cluster:
-```yaml
+```yaml title="example.yaml"
 apiVersion: authentication.gardener.cloud/v1alpha1
 kind: OpenIDConnect
 metadata:
@@ -156,7 +156,7 @@ Authentication (token verification) is now handled automatically, but the authen
 
 We need a `Role` that grants read access to `Shoot` resources and a `RoleBinding` that binds it to the shoot's ServiceAccount identity:
 
-```bash
+```bash title="Run in terminal"
 # Target garden cluster
 kubectl apply -f - <<EOF
 apiVersion: rbac.authorization.k8s.io/v1
@@ -188,7 +188,7 @@ EOF
 > [!NOTE]
 > The `garden-shoot-trust-configurator` configures a prefix to the token's `sub` and `groups` claim when deriving the name. This ensures identities from different shoots are always unique, even if they share the same ServiceAccount name. The resulting username has the form:
 >
-> ```yaml
+> ```yaml title="example.yaml"
 > ns:<project-namespace>:shoot:<shoot-name>:<shoot-uid>:<sub-claim>
 > ```
 
@@ -196,7 +196,7 @@ EOF
 
 Test that we are authenticated and authorized by requesting a token from the shoot and making a request to the Gardener API server:
 
-```bash
+```bash title="Run in terminal"
 # Target shoot cluster
 TOKEN=$(kubectl create token health-reporter -n health-reporter --audience garden)
 

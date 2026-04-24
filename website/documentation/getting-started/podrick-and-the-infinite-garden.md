@@ -120,7 +120,7 @@ The Botanist nodded and handed him a blank piece of parchment.
 
 Podrick took a quill. He wrote:
 
-```yaml
+```yaml title="example.yaml"
 Name: Podrick's Orchid Patch
 Soil Type: Special Orchid Soil
 Size: 3 large acres

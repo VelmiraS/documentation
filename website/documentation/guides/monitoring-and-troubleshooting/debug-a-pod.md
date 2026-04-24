@@ -49,11 +49,13 @@ The example below is based on a [demo in the Kubernetes documentation](https://k
 
 First, perform a cleanup with:
 
-```kubectl delete pod termination-demo```
+```sh title="Run in terminal"
+kubectl delete pod termination-demo
+```
 
 Next, create a resource based on the yaml content below:
 
-```yaml
+```yaml title="example.yaml"
 apiVersion: v1
 kind: Pod 
 metadata:
@@ -68,7 +70,7 @@ spec:
 
 `kubectl describe pod termination-demo` lists in the `Event` section the content
 
-```sh
+```sh title="Output"
 Events:
   FirstSeen	LastSeen	Count	From							SubObjectPath					Type		Reason			Message
   ---------	--------	-----	----							-------------					--------	------			-------
@@ -88,14 +90,14 @@ This example illustrates the behavior in the case when the app expects environme
 
 First, perform a cleanup with:
 
-```yaml
+```yaml title="Run in terminal"
 kubectl delete deployment termination-demo
 kubectl delete configmaps app-env
 ```
 
 Next, deploy the following manifest:
 
-```yaml
+```yaml title="example.yaml"
 apiVersion: apps/v1beta2 
 kind: Deployment
 metadata:
@@ -121,7 +123,7 @@ spec:
 
 Now, the command `kubectl get pods` lists the pod `termination-demo-xxx` in the state `Error` or `CrashLoopBackOff`. The command `kubectl describe pod termination-demo-xxx` tells you that there is no error during startup but gives no clue about what caused the crash.
 
-```sh
+```sh title="Output"
 Events:
   FirstSeen	LastSeen	Count	From							SubObjectPath					Type		Reason		Message
   ---------	--------	-----	----							-------------					--------	------		-------
@@ -137,14 +139,14 @@ Events:
 
 The command `kubectl get logs termination-demo-xxx` gives access to the output, the application writes on `stderr` and `stdout`. In this case, you should get an output similar to:
 
-```sh
+```sh title="Output"
 /bin/sh: 1: cannot open : No such file
 ```
 
 So you need to have a closer look at the application. In this case, the environmental variable `MYFILE` is missing. To fix this
 issue, you could e.g. add a ConfigMap to your deployment as is shown in the manifest listed below:
 
-```yaml
+```yaml title="example.yaml"
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -181,7 +183,7 @@ spec:
 Note that once you fix the error and re-run the scenario, you might still see the pod in a `CrashLoopBackOff` status.
 It is because the container finishes the command `sed ...` and runs to completion.  In order to keep the container in a `Running` status, a long running task is required, e.g.:
 
-```yaml
+```yaml title="example.yaml"
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -229,14 +231,14 @@ The next example demonstrates what happens in case the CPU request is too high i
 
 First, perform a cleanup with:
 
-```yaml
+```yaml title="Run in terminal"
 kubectl delete deployment termination-demo
 kubectl delete configmaps app-env
 ```
 
 Next, adapt the `cpu` below in the yaml below to be slightly higher than the remaining CPU resources in your cluster and deploy this manifest. In this example, `600m` (milli CPUs) are requested in a Kubernetes system with a single 2 core worker node which results in an error message.
 
-```yaml
+```yaml title="example.yaml"
 apiVersion: apps/v1beta2 
 kind: Deployment
 metadata:
@@ -265,7 +267,7 @@ spec:
 
 The command `kubectl get pods` lists the pod `termination-demo-xxx` in the state `Pending`. More details on why this happens could be found by using the command `kubectl describe pod termination-demo-xxx`:
 
-```bash
+```bash title="Output"
 $ kubectl describe po termination-demo-fdb7bb7d9-mzvfw
 Name:           termination-demo-fdb7bb7d9-mzvfw
 Namespace:      default

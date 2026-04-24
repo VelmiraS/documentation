@@ -25,7 +25,7 @@ To illustrate how `git filter-branch` works, we'll show you how to remove your f
 
 **1. Navigate into the repository's working directory:**
 
-```bash
+```bash title="Run in terminal"
 cd YOUR-REPOSITORY
 ```
 
@@ -37,7 +37,7 @@ These arguments will:
 - Remove the specified file, as well as any empty commits generated as a result
 - Overwrite your existing tags
 
-```bash
+```bash title="Run in terminal"
 git filter-branch --force --index-filter \
 'git rm --cached --ignore-unmatch PATH-TO-YOUR-FILE-WITH-SENSITIVE-DATA' \
 --prune-empty --tag-name-filter cat -- --all
@@ -45,7 +45,7 @@ git filter-branch --force --index-filter \
 
 **3. Add your file with sensitive data to `.gitignore` to ensure that you don't accidentally commit it again:**
 
-```bash
+```bash title="Run in terminal"
  echo "YOUR-FILE-WITH-SENSITIVE-DATA" >> .gitignore
 ```
 
@@ -53,13 +53,13 @@ Double-check that you've removed everything you wanted to from your repository's
 
 **4. Force-push your local changes to overwrite your GitHub repository, as well as all the branches you've pushed up:**
 
-```bash
+```bash title="Run in terminal"
 git push origin --force --all
 ```
 
 **4. In order to remove the sensitive file from your tagged releases, you'll also need to force-push against your Git tags:**
 
-```bash
+```bash title="Run in terminal"
 git push origin --force --tags
 ```
 

@@ -137,6 +137,10 @@ post-processing-part-index:
 post-processing-part-3:
 	node post-processing/part-3.js --update-report-link --process-api-html
 
+.PHONY: post-processing-part-4
+post-processing-part-4:
+	node post-processing/part-4.js --add-code-titles
+
 .PHONY: post-process
 post-process: ## Run post-processing scripts
 	@$(MAKE) post-processing-part-1

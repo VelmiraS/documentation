@@ -8,7 +8,7 @@ In order to add GitHub documentation to the website that is hosted outside of th
 
 Sample codeblock:
 
-```yaml
+```yaml title="example.yaml"
 - dir: machine-controller-manager
   structure:
   - file: _index.md
@@ -42,7 +42,7 @@ You can use the following templates in order to add documentation to the website
 
 You can add a single topic to the website by providing a link to it in the manifest.
 
-```yaml
+```yaml title="example.yaml"
 - dir: <dir-name>
   structure:
   - file: <file-name>
@@ -56,7 +56,7 @@ You can add a single topic to the website by providing a link to it in the manif
 <details>
 <summary>Example</summary>
 
-```yaml
+```yaml title="example.yaml"
 - dir: dashboard
   structure:
   - file: _index.md
@@ -75,7 +75,7 @@ You can also add multiple topics to the website at once, either through linking 
 > [!NOTE]
 > If the content you want to add does not have an `_index.md` file in it, it won't show up as a single section on the website. You can fix this by adding the following after the `structure:` element:
 
-```yaml
+```yaml title="example.yaml"
 - file: _index.md
   frontmatter:
     title: <topic-name>
@@ -85,7 +85,7 @@ You can also add multiple topics to the website at once, either through linking 
 
 #### Linking a Folder
 
-```yaml
+```yaml title="example.yaml"
   - dir: <dir-name>
     structure:
     - fileTree: https://github.com/<path>/<folder>
@@ -94,7 +94,7 @@ You can also add multiple topics to the website at once, either through linking 
 <details>
 <summary>Example</summary>
 
-```yaml
+```yaml title="example.yaml"
   - dir: development
     structure:
     - fileTree: https://github.com/gardener/gardener/tree/master/docs/development
@@ -103,7 +103,7 @@ You can also add multiple topics to the website at once, either through linking 
 
 #### Linking a Manifest File
 
-```yaml
+```yaml title="example.yaml"
 - dir: <dir-name>
   structure:
   - manifest: https://github.com/<path>/manifest.yaml
@@ -112,7 +112,7 @@ You can also add multiple topics to the website at once, either through linking 
 <details>
 <summary>Example</summary>
 
-```yaml
+```yaml title="example.yaml"
 - dir: extensions
   structure:
   - manifest: https://github.com/gardener/documentation/blob/master/.docforge/documentation/gardener-extensions/gardener-extensions.yaml
